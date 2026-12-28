@@ -53,6 +53,15 @@
       }
       input:focus { outline: none; border-color: #40bcf4; }
       input:invalid { border-color: #ff8000; }
+      select {
+        padding: 4px 6px;
+        border: 1px solid #456;
+        border-radius: 3px;
+        background: #2c3440;
+        color: #fff;
+        font: inherit;
+      }
+      select:focus { outline: none; border-color: #40bcf4; }
       .switch {
         appearance: none;
         position: relative;
@@ -112,6 +121,11 @@
     <div class="field">
       <label class="row inline" for="minWords">Hide reviews shorter than <input id="minWords" type="number" min="0" required /> words</label>
       <p class="hint">Filters out one-liners and quick jokes.</p>
+    </div>
+
+    <div class="field">
+      <label class="row" for="language">Only show reviews in <select id="language"></select></label>
+      <p class="hint">Reviews written in other languages are hidden.</p>
     </div>
 
     <div class="field">

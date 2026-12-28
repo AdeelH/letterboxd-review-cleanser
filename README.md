@@ -26,7 +26,8 @@ After editing the code, click the reload icon on the extension's card and refres
 - Fetched listing pages are cached in `chrome.storage.local` for 12 hours (surviving reloads and shared
   across tabs). The raw review HTML is cached, so changed settings still apply to cached pages.
 
-Click the extension's toolbar icon to turn filtering on or off, change the minimum word count and page
+Click the extension's toolbar icon to turn filtering on or off, change the minimum word count, review
+language (defaults to the browser's language; uses the `lang` tag Letterboxd puts on each review) and page
 budget, or clear the cache. Changes apply on the next page load. Each filtered page also has a
 "Show all reviews" link next to the status line to flip between filtered and original reviews instantly.
 
@@ -39,4 +40,6 @@ budget, or clear the cache. Changes apply on the next page load. Each filtered p
    The site's "Next" link is rewritten to skip pages already scanned.
 3. **Settings and caching** (done): a toolbar popup for the word minimum and page budget, and a 12-hour
    page cache so reloads and moving between the film and reviews pages don't refetch.
-4. **More filters**: to be decided (e.g. minimum likes, blocked users, all-caps/emoji-only detection).
+4. **More filters**: language filter (done). Other candidates considered after sampling ~260 popular
+   reviews across 8 films: hiding spoiler-flagged reviews (~10% of reviews), one review per reviewer,
+   muted reviewers, muted words. All-caps/emoji detection and minimum likes looked low-value.

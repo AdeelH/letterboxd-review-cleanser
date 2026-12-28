@@ -65,7 +65,17 @@
     return body ? body.textContent.trim().split(/\s+/).filter(Boolean).length : 0;
   }
 
-  const passes = (article) => wordCount(article) >= CONFIG.minWords;
+  // Reviews without a language tag are kept; in practice those are very short anyway.
+  function languageMatches(article) {
+    const lang = article.querySelector('.js-review-body')?.getAttribute('lang');
+    return !CONFIG.language || !lang || lang.split('-')[0].toLowerCase() === CONFIG.language;
+  }
+
+  const passes = (article) => wordCount(article) >= CONFIG.minWords && languageMatches(article);
+
+  const languageName = CONFIG.language
+    ? new Intl.DisplayNames([navigator.language], { type: 'language' }).of(CONFIG.language) + ' '
+    : '';
 
   const reviewKey = (article) => article.querySelector('a.context')?.getAttribute('href');
 
@@ -148,7 +158,7 @@
     let cached = 0;
     const count = () => list.querySelectorAll('.listitem:not(.lrc-original-only)').length;
     const label = () =>
-      `Review Cleanser: ${count()} reviews with ${CONFIG.minWords}+ words from ${seen.size} scanned` +
+      `Review Cleanser: ${count()} ${languageName}reviews with ${CONFIG.minWords}+ words from ${seen.size} scanned` +
       ` (${fetched} pages fetched, ${cached} cached)`;
     try {
       while (url && found < want && fetched < CONFIG.maxPages) {
