@@ -177,8 +177,14 @@
   async function enhanceFilmPage(slug) {
     const list = document.querySelector('section.js-popular-reviews .js-viewing-list');
     if (!list) return;
+    // Letterboxd shows only the first few popular reviews via this attribute + CSS. Its CSS would
+    // also count our items, so remove it and mask the original items ourselves.
+    const maskSize = Number(list.dataset.listitemMaskSize) || Infinity;
     list.removeAttribute('data-listitem-mask-size');
-    list.querySelectorAll('.listitem').forEach((el) => el.classList.add('lrc-original-only'));
+    list.querySelectorAll('.listitem').forEach((el, i) => {
+      el.classList.add('lrc-original-only');
+      if (i >= maskSize) el.classList.add('lrc-masked');
+    });
     bindHandlers(list);
     const status = createStatus(list);
     const url = `/film/${slug}/reviews/by/activity/`;

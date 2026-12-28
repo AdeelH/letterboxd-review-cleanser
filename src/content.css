@@ -43,6 +43,7 @@
 html:not(.lrc-original) .lrc-original-only,
 html.lrc-original .lrc-added,
 html.lrc-original .lrc-load-more,
+.lrc-masked,
 .lrc-load-more[hidden] {
   display: none !important;
 }
