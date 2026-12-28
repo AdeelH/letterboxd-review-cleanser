@@ -32,6 +32,10 @@
         color: #def;
         font-weight: 500;
       }
+      .row.inline {
+        justify-content: flex-start;
+        gap: 8px;
+      }
       .hint {
         margin: 4px 0 0;
         font-size: 12px;
@@ -73,7 +77,7 @@
     <h1>Letterboxd Review <span>Cleanser</span></h1>
 
     <div class="field">
-      <label class="row" for="minWords">Hide reviews shorter than <span><input id="minWords" type="number" min="0" required /> words</span></label>
+      <label class="row inline" for="minWords">Hide reviews shorter than <input id="minWords" type="number" min="0" required /> words</label>
       <p class="hint">Filters out one-liners and quick jokes.</p>
     </div>
 
