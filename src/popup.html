@@ -3,20 +3,92 @@
   <head>
     <meta charset="utf-8" />
     <style>
-      body { width: 240px; font: 13px system-ui, sans-serif; margin: 12px; }
-      h1 { font-size: 14px; margin: 0 0 10px; }
-      label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
-      input { width: 60px; }
-      p { color: #666; margin: 10px 0 0; }
-      button { margin-top: 10px; }
+      /* Colours borrowed from Letterboxd's dark theme. */
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+        background: #14181c;
+        color: #9ab;
+        font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color-scheme: dark;
+      }
+      h1 {
+        margin: 0 0 14px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      h1 span { color: #00e054; }
+      .field {
+        padding: 12px 0;
+        border-top: 1px solid #2c3440;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: #def;
+        font-weight: 500;
+      }
+      .hint {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: #789;
+      }
+      input {
+        width: 56px;
+        padding: 4px 6px;
+        border: 1px solid #456;
+        border-radius: 3px;
+        background: #2c3440;
+        color: #fff;
+        font: inherit;
+        text-align: right;
+      }
+      input:focus { outline: none; border-color: #40bcf4; }
+      input:invalid { border-color: #ff8000; }
+      button {
+        padding: 5px 12px;
+        border: 0;
+        border-radius: 3px;
+        background: #456;
+        color: #def;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:hover { background: #567; }
+      #status {
+        margin: 4px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid #2c3440;
+        font-size: 12px;
+        color: #00e054;
+      }
+      #status:empty { display: none; }
     </style>
   </head>
   <body>
-    <h1>Review Cleanser</h1>
-    <label>Minimum words <input id="minWords" type="number" min="0" /></label>
-    <label>Max pages per scan <input id="maxPages" type="number" min="1" max="50" /></label>
-    <button id="clearCache">Clear cache</button>
-    <p id="status">Changes apply on the next page load.</p>
+    <h1>Letterboxd Review <span>Cleanser</span></h1>
+
+    <div class="field">
+      <label class="row" for="minWords">Hide reviews shorter than <span><input id="minWords" type="number" min="0" required /> words</span></label>
+      <p class="hint">Filters out one-liners and quick jokes. Long reviews that Letterboxd cuts short always count as long enough.</p>
+    </div>
+
+    <div class="field">
+      <label class="row" for="maxPages">Pages to search through at a time <input id="maxPages" type="number" min="1" max="50" required /></label>
+      <p class="hint">Each page has 12 reviews. A higher number finds more good reviews but takes longer, since pages are loaded slowly to go easy on Letterboxd.</p>
+    </div>
+
+    <div class="field">
+      <div class="row">Saved review pages <button id="clearCache">Clear</button></div>
+      <p class="hint">Pages already searched are remembered for 12 hours so they load instantly. Clear them to get the latest reviews.</p>
+    </div>
+
+    <p id="status"></p>
+
     <script src="settings.js"></script>
     <script src="popup.js"></script>
   </body>
