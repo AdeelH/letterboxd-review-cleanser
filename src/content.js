@@ -1,9 +1,9 @@
-(() => {
+(async () => {
   const CONFIG = {
-    minWords: 50,
+    ...(await chrome.storage.sync.get(DEFAULT_SETTINGS)),
     targetCount: 12, // reviews to show per page / per "load more"
-    maxPages: 10, // max review pages (12 reviews each) to fetch per scan
     delayMs: 1500, // min gap between background requests
+    cacheTtlMs: 12 * 60 * 60 * 1000,
   };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -26,6 +26,36 @@
     const result = queue.then(() => fetchWithRetry(url));
     queue = result.catch(() => {}).then(() => sleep(CONFIG.delayMs));
     return result;
+  }
+
+  // Listing pages are cached as { t, next, items: [listitem HTML] } so they survive reloads and
+  // filters are re-applied to cached pages.
+  const isFresh = (entry) => entry && Date.now() - entry.t < CONFIG.cacheTtlMs;
+
+  async function getListingPage(url) {
+    const key = CACHE_PREFIX + url;
+    const cached = (await chrome.storage.local.get(key))[key];
+    if (isFresh(cached)) return { ...cached, fromCache: true };
+    const doc = parseHtml(await politeFetch(url));
+    const page = {
+      t: Date.now(),
+      next: doc.querySelector('.pagination a.next')?.getAttribute('href') || null,
+      items: [...doc.querySelectorAll('.viewing-list .listitem')].map((el) => el.outerHTML),
+    };
+    chrome.storage.local.set({ [key]: page }).catch(() => {});
+    return page;
+  }
+
+  async function pruneCache() {
+    const all = await chrome.storage.local.get(null);
+    const stale = Object.keys(all).filter((k) => k.startsWith(CACHE_PREFIX) && !isFresh(all[k]));
+    if (stale.length) await chrome.storage.local.remove(stale);
+  }
+
+  function htmlToElement(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content.firstElementChild;
   }
 
   function wordCount(article) {
@@ -87,20 +117,23 @@
     return status;
   }
 
-  // Fetches listing pages from `url` onwards, appending passing reviews to `list` until at
-  // least `want` are added (never letting `list` exceed `max`). Returns the URL of the first page
-  // not yet fetched (or null).
+  // Loads listing pages from `url` onwards, appending passing reviews to `list` until at least
+  // `want` are added (never letting `list` exceed `max`). Only network fetches count towards
+  // maxPages. Returns the URL of the first page not yet loaded (or null).
   async function scan({ list, url, want, seen, status, max = Infinity }) {
     let found = 0;
-    let pages = 0;
+    let fetched = 0;
+    let cached = 0;
     const count = () => list.querySelectorAll('.listitem').length;
-    const label = () => `Review Cleanser: ${count()} reviews with ${CONFIG.minWords}+ words from ${seen.size} scanned`;
+    const label = () =>
+      `Review Cleanser: ${count()} reviews with ${CONFIG.minWords}+ words from ${seen.size} scanned` +
+      ` (${fetched} pages fetched, ${cached} cached)`;
     try {
-      while (url && found < want && pages < CONFIG.maxPages) {
-        status.textContent = `${label()}… (fetching page ${pages + 1})`;
-        const doc = parseHtml(await politeFetch(url));
-        pages++;
-        for (const item of doc.querySelectorAll('.viewing-list .listitem')) {
+      while (url && found < want && fetched < CONFIG.maxPages) {
+        status.textContent = `${label()}… loading next page`;
+        const page = await getListingPage(url);
+        page.fromCache ? cached++ : fetched++;
+        for (const item of page.items.map(htmlToElement)) {
           const article = item.querySelector('article.production-viewing');
           const key = article && reviewKey(article);
           if (!key || seen.has(key)) continue;
@@ -110,7 +143,7 @@
             found++;
           }
         }
-        url = doc.querySelector('.pagination a.next')?.getAttribute('href') || null;
+        url = page.next;
       }
       status.textContent = `${label()}.`;
     } catch (err) {
@@ -162,6 +195,7 @@
     load(CONFIG.targetCount - list.querySelectorAll('.listitem').length);
   }
 
+  pruneCache().catch(() => {});
   const path = location.pathname;
   const filmMatch = path.match(/^\/film\/([^/]+)\/?$/);
   if (filmMatch) enhanceFilmPage(filmMatch[1]);

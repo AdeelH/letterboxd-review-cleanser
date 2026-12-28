@@ -22,9 +22,12 @@ After editing the code, click the reload icon on the extension's card and refres
 - Long reviews are truncated in listings (`.collapsed-text`); a truncated review is treated as long enough.
   Clicking "more" expands it in place via the site's `/s/full-text/viewing:<id>/` endpoint.
 - Rate limits aren't documented, so the extension limits itself: background requests are queued one at a
-  time, at least 1.5s apart, at most 10 pages per scan, with backoff on HTTP 429/5xx.
+  time, at least 1.5s apart, at most 10 network fetches per scan (configurable), with backoff on HTTP 429/5xx.
+- Fetched listing pages are cached in `chrome.storage.local` for 12 hours (surviving reloads and shared
+  across tabs). The raw review HTML is cached, so changed settings still apply to cached pages.
 
-Settings are currently constants at the top of [src/content.js](src/content.js) (`CONFIG`).
+Click the extension's toolbar icon to change the minimum word count and page budget, or to clear the
+cache. Changes apply on the next page load.
 
 ## Plan
 
@@ -33,6 +36,6 @@ Settings are currently constants at the top of [src/content.js](src/content.js) 
 2. **Full reviews page** (done; `/film/<slug>/reviews/...`, any sort order): drops short reviews from the
    current page, scans following pages to fill it back up to 12, and adds a "Load more reviews" button.
    The site's "Next" link is rewritten to skip pages already scanned.
-3. **Settings and caching**: a popup to set the word minimum and page budget, plus caching scanned pages so
-   moving between the film and reviews pages doesn't fetch them again.
+3. **Settings and caching** (done): a toolbar popup for the word minimum and page budget, and a 12-hour
+   page cache so reloads and moving between the film and reviews pages don't refetch.
 4. **More filters**: to be decided (e.g. minimum likes, blocked users, all-caps/emoji-only detection).
