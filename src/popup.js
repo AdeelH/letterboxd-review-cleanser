@@ -28,7 +28,7 @@
 function fillLanguageOptions(select, current) {
   const common = ['ar', 'cs', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'no', 'pl', 'pt', 'ru', 'sv', 'th', 'tr', 'uk', 'vi', 'zh'];
   const names = new Intl.DisplayNames([navigator.language], { type: 'language' });
-  const options = [...new Set([...common, DEFAULT_SETTINGS.language, current])]
+  const options = [...new Set([...common, navigator.language.split('-')[0], current])]
     .filter(Boolean)
     .map((code) => new Option(names.of(code), code))
     .sort((a, b) => a.text.localeCompare(b.text));

@@ -27,19 +27,10 @@ After editing the code, click the reload icon on the extension's card and refres
   across tabs). The raw review HTML is cached, so changed settings still apply to cached pages.
 
 Click the extension's toolbar icon to turn filtering on or off, change the minimum word count, review
-language (defaults to the browser's language; uses the `lang` tag Letterboxd puts on each review) and page
-budget, or clear the cache. Changes apply on the next page load. Each filtered page also has a
-"Show all reviews" link next to the status line to flip between filtered and original reviews instantly.
+language (any by default; uses the `lang` tag Letterboxd puts on each review) and page budget, or clear
+the cache. Changes apply on the next page load. Each filtered page also has a "Show all reviews" link
+next to the status line to flip between filtered and original reviews instantly.
 
-## Plan
+## License
 
-1. **Film page** (done): replace the "Popular reviews" list with the first 12 popular reviews that have
-   at least 50 words, scanning `/reviews/by/activity/` pages as needed.
-2. **Full reviews page** (done; `/film/<slug>/reviews/...`, any sort order): drops short reviews from the
-   current page, scans following pages to fill it back up to 12, and adds a "Load more reviews" button.
-   The site's "Next" link is rewritten to skip pages already scanned.
-3. **Settings and caching** (done): a toolbar popup for the word minimum and page budget, and a 12-hour
-   page cache so reloads and moving between the film and reviews pages don't refetch.
-4. **More filters**: language filter (done). Other candidates considered after sampling ~260 popular
-   reviews across 8 films: hiding spoiler-flagged reviews (~10% of reviews), one review per reviewer,
-   muted reviewers, muted words. All-caps/emoji detection and minimum likes looked low-value.
+[MIT](LICENSE)
