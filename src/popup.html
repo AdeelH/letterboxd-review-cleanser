@@ -74,17 +74,17 @@
 
     <div class="field">
       <label class="row" for="minWords">Hide reviews shorter than <span><input id="minWords" type="number" min="0" required /> words</span></label>
-      <p class="hint">Filters out one-liners and quick jokes. Long reviews that Letterboxd cuts short always count as long enough.</p>
+      <p class="hint">Filters out one-liners and quick jokes.</p>
     </div>
 
     <div class="field">
       <label class="row" for="maxPages">Pages to search through at a time <input id="maxPages" type="number" min="1" max="50" required /></label>
-      <p class="hint">Each page has 12 reviews. A higher number finds more good reviews but takes longer, since pages are loaded slowly to go easy on Letterboxd.</p>
+      <p class="hint">How many pages of reviews to look through to find good ones. A higher number finds more good reviews but takes longer.</p>
     </div>
 
     <div class="field">
-      <div class="row">Saved review pages <button id="clearCache">Clear</button></div>
-      <p class="hint">Pages already searched are remembered for 12 hours so they load instantly. Clear them to get the latest reviews.</p>
+      <div class="row">Cached review pages <button id="clearCache">Clear</button></div>
+      <p class="hint">Pages already searched are cached for 12 hours so they load instantly. Clear them to get the latest reviews.</p>
     </div>
 
     <p id="status"></p>
