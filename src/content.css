@@ -4,11 +4,28 @@
   color: #9ab;
 }
 
-.lrc-more {
-  font-size: 0.9em;
-}
-
 .lrc-likes {
   font-size: 0.85em;
   color: #9ab;
+}
+
+.lrc-load-more {
+  display: block;
+  margin: 1.5em auto;
+  padding: 0.6em 1.4em;
+  border: 0;
+  border-radius: 3px;
+  background: #456;
+  color: #def;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lrc-load-more:hover {
+  background: #567;
+}
+
+.lrc-load-more:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
