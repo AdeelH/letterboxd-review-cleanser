@@ -26,8 +26,9 @@ After editing the code, click the reload icon on the extension's card and refres
 - Fetched listing pages are cached in `chrome.storage.local` for 12 hours (surviving reloads and shared
   across tabs). The raw review HTML is cached, so changed settings still apply to cached pages.
 
-Click the extension's toolbar icon to change the minimum word count and page budget, or to clear the
-cache. Changes apply on the next page load.
+Click the extension's toolbar icon to turn filtering on or off, change the minimum word count and page
+budget, or clear the cache. Changes apply on the next page load. Each filtered page also has a
+"Show all reviews" link next to the status line to flip between filtered and original reviews instantly.
 
 ## Plan
 

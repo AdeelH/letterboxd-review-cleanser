@@ -29,3 +29,20 @@
   opacity: 0.5;
   cursor: default;
 }
+
+.lrc-toggle {
+  color: #def;
+  white-space: nowrap;
+}
+
+.lrc-toggle:hover {
+  color: #40bcf4;
+}
+
+/* Filtered mode hides original-only items; original mode (html.lrc-original) hides our additions. */
+html:not(.lrc-original) .lrc-original-only,
+html.lrc-original .lrc-added,
+html.lrc-original .lrc-load-more,
+.lrc-load-more[hidden] {
+  display: none !important;
+}

@@ -80,6 +80,7 @@
       likes.textContent = `♥ ${Number(likes.dataset.count).toLocaleString()} likes`;
       likes.classList.add('lrc-likes');
     }
+    item.classList.add('lrc-added');
     return document.importNode(item, true);
   }
 
@@ -110,11 +111,32 @@
     });
   }
 
+  function isOriginalMode() {
+    return document.documentElement.classList.contains('lrc-original');
+  }
+
+  // Switches between filtered and original reviews purely via CSS classes (see content.css).
+  function setOriginalMode(on) {
+    document.documentElement.classList.toggle('lrc-original', on);
+    const next = document.querySelector('.pagination a.next[data-lrc-original-href]');
+    if (next) next.setAttribute('href', on ? next.dataset.lrcOriginalHref : next.dataset.lrcFilteredHref);
+  }
+
+  // Returns the element to write status text into.
   function createStatus(list) {
     const status = document.createElement('p');
     status.className = 'lrc-status';
+    status.innerHTML = '<span></span> <a href="#" class="lrc-toggle"></a>';
+    const toggle = status.querySelector('.lrc-toggle');
+    const render = () => (toggle.textContent = isOriginalMode() ? 'Show filtered reviews' : 'Show all reviews');
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      setOriginalMode(!isOriginalMode());
+      render();
+    });
+    render();
     list.before(status);
-    return status;
+    return status.querySelector('span');
   }
 
   // Loads listing pages from `url` onwards, appending passing reviews to `list` until at least
@@ -124,7 +146,7 @@
     let found = 0;
     let fetched = 0;
     let cached = 0;
-    const count = () => list.querySelectorAll('.listitem').length;
+    const count = () => list.querySelectorAll('.listitem:not(.lrc-original-only)').length;
     const label = () =>
       `Review Cleanser: ${count()} reviews with ${CONFIG.minWords}+ words from ${seen.size} scanned` +
       ` (${fetched} pages fetched, ${cached} cached)`;
@@ -156,7 +178,7 @@
     const list = document.querySelector('section.js-popular-reviews .js-viewing-list');
     if (!list) return;
     list.removeAttribute('data-listitem-mask-size');
-    list.querySelectorAll('.listitem').forEach((el) => el.remove());
+    list.querySelectorAll('.listitem').forEach((el) => el.classList.add('lrc-original-only'));
     bindHandlers(list);
     const status = createStatus(list);
     const url = `/film/${slug}/reviews/by/activity/`;
@@ -171,13 +193,14 @@
       const article = item.querySelector('article.production-viewing');
       const key = article && reviewKey(article);
       if (key) seen.add(key);
-      if (!article || !passes(article)) item.remove();
+      if (!article || !passes(article)) item.classList.add('lrc-original-only');
     }
     bindHandlers(list);
     const status = createStatus(list);
 
     const next = document.querySelector('.pagination a.next');
     let url = next?.getAttribute('href') || null;
+    if (next) next.dataset.lrcOriginalHref = url;
     const button = document.createElement('button');
     button.className = 'lrc-load-more';
     button.textContent = 'Load more reviews';
@@ -186,15 +209,20 @@
     const load = async (want) => {
       button.disabled = true;
       url = await scan({ list, url, want, seen, status });
-      // Point "Next" past everything already scanned so paging doesn't revisit it.
-      if (next) url ? next.setAttribute('href', url) : next.remove();
+      if (next) {
+        // In filtered mode, point "Next" past everything already scanned so paging doesn't revisit it.
+        next.dataset.lrcFilteredHref = url || '';
+        next.classList.toggle('lrc-original-only', !url);
+        setOriginalMode(isOriginalMode());
+      }
       button.hidden = !url;
       button.disabled = false;
     };
     button.addEventListener('click', () => load(CONFIG.targetCount));
-    load(CONFIG.targetCount - list.querySelectorAll('.listitem').length);
+    load(CONFIG.targetCount - list.querySelectorAll('.listitem:not(.lrc-original-only)').length);
   }
 
+  if (!CONFIG.enabled) return;
   pruneCache().catch(() => {});
   const path = location.pathname;
   const filmMatch = path.match(/^\/film\/([^/]+)\/?$/);
