@@ -17,15 +17,15 @@ reviews and digs deeper for substantive ones.
 **Description**:
 
 ```text
-Letterboxd's popular reviews are often dominated by one-line jokes and quips. Letterboxd Review Cleanser hides short, low-effort reviews and quietly loads further review pages to find substantive ones, so the reviews you see are worth reading.
+Letterboxd's popular reviews are often dominated by one-line jokes and quips. Letterboxd Review Cleanser is a minimal open source extension that hides these junk reviews and quietly loads further review pages to find substantive ones, so the reviews you see are worth reading.
+
+GitHub repo: https://github.com/AdeelH/letterboxd-review-cleanser
 
 Features
 • Film pages: the "Popular reviews" section shows the first 12 popular reviews that meet your minimum length.
 • Reviews pages: short reviews are hidden, the page is topped up from the following pages, and a "Load more reviews" button keeps digging.
 • Long reviews expand in place.
-• A "Show all reviews" link switches back to the original reviews instantly.
 • Optional language filter.
-• Settings: turn filtering on or off, minimum review length, review language, and how many pages to search.
 
 Gentle on Letterboxd
 Pages are loaded one at a time, at least 1.5 seconds apart, at most 10 per search by default, and cached for 12 hours.
@@ -38,11 +38,11 @@ Letterboxd Review Cleanser is not affiliated with or endorsed by Letterboxd Limi
 
 **Graphic assets** (in this folder):
 
-| Field | File |
-|---|---|
-| Store icon (128x128) | `../icons/icon128.png` |
-| Screenshots (1280x800) | `screenshot-the-matrix-1280x800.png`, `screenshot-eyes-wide-shut-1280x800.png`, `screenshot-the-odyssey-1280x800.png` |
-| Small promo tile (440x280) | `promo-small-440x280.png` |
+| Field                      | File                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Store icon (128x128)       | `../icons/icon128.png`                                                                                                |
+| Screenshots (1280x800)     | `screenshot-the-matrix-1280x800.png`, `screenshot-eyes-wide-shut-1280x800.png`, `screenshot-the-odyssey-1280x800.png` |
+| Small promo tile (440x280) | `promo-small-440x280.png`                                                                                             |
 
 **Homepage URL**: https://github.com/AdeelH/letterboxd-review-cleanser
 
