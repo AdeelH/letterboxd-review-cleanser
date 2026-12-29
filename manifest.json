@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Letterboxd Review Cleanser",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "111",
   "description": "Filters low-effort reviews out of Letterboxd's popular reviews and digs deeper for substantive ones.",
   "permissions": ["storage"],

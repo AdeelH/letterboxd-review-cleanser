@@ -29,8 +29,9 @@ After editing the code, click the reload icon on the extension's card and refres
   Clicking "more" expands it in place via the site's `/s/full-text/viewing:<id>/` endpoint.
 - Rate limits aren't documented, so the extension limits itself: background requests are queued one at a
   time, at least 1.5s apart, at most 10 network fetches per scan (configurable), with backoff on HTTP 429/5xx.
-- Fetched listing pages are cached in `chrome.storage.local` for 12 hours (surviving reloads and shared
-  across tabs). The raw review HTML is cached, so changed settings still apply to cached pages.
+- Fetched listing pages are cached in `chrome.storage.local` for 12 hours, or 5 minutes for the
+  constantly changing "Newest First" sort (surviving reloads and shared across tabs). The raw review HTML is
+  cached, so changed settings still apply to cached pages.
 
 Click the extension's toolbar icon to turn filtering on or off, change the minimum word count, review
 language (any by default; uses the `lang` tag Letterboxd puts on each review) and page budget, or clear

@@ -4,6 +4,7 @@
     targetCount: 12, // reviews to show per page / per "load more"
     delayMs: 1500, // min gap between background requests
     cacheTtlMs: 12 * 60 * 60 * 1000,
+    newestCacheTtlMs: 5 * 60 * 1000, // newest-first listings change constantly
   };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,9 +29,12 @@
     return result;
   }
 
-  // Listing pages are cached as { t, next, items: [listitem HTML] } so they survive reloads and
+  // Listing pages are cached as { expires, next, items: [listitem HTML] } so they survive reloads and
   // filters are re-applied to cached pages.
-  const isFresh = (entry) => entry && Date.now() - entry.t < CONFIG.cacheTtlMs;
+  const isFresh = (entry) => entry && Date.now() < entry.expires;
+
+  // Letterboxd's "Newest First" sort is /reviews/ with no /by/ segment (or /by/added/).
+  const isNewestFirst = (url) => !url.includes('/by/') || url.includes('/by/added/');
 
   async function getListingPage(url) {
     const key = CACHE_PREFIX + url;
@@ -38,7 +42,7 @@
     if (isFresh(cached)) return { ...cached, fromCache: true };
     const doc = parseHtml(await politeFetch(url));
     const page = {
-      t: Date.now(),
+      expires: Date.now() + (isNewestFirst(url) ? CONFIG.newestCacheTtlMs : CONFIG.cacheTtlMs),
       next: doc.querySelector('.pagination a.next')?.getAttribute('href') || null,
       items: [...doc.querySelectorAll('.viewing-list .listitem')].map((el) => el.outerHTML),
     };

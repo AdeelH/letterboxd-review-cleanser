@@ -28,7 +28,7 @@ Features
 • Optional language filter.
 
 Gentle on Letterboxd
-Pages are loaded one at a time, at least 1.5 seconds apart, at most 10 per search by default, and cached for 12 hours.
+Pages are loaded one at a time, at least 1.5 seconds apart, at most 10 per search by default, and cached for up to 12 hours.
 
 Privacy
 No data is collected or sent anywhere. Settings and cached pages stay in your browser.
@@ -56,7 +56,7 @@ are hidden and substantive ones are shown instead.
 **Permission justifications**:
 
 - **storage**: Saves the user's settings (filtering on/off, minimum review length, review language, pages to
-  search) and caches Letterboxd review listing pages for 12 hours so they don't have to be loaded again.
+  search) and caches Letterboxd review listing pages for up to 12 hours so they don't have to be loaded again.
 - **Host permission (`https://letterboxd.com/film/*`)**: The content script runs only on Letterboxd film and
   review pages. It filters the reviews shown there and loads further review listing pages from
   letterboxd.com to find reviews that pass the filter.

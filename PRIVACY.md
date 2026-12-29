@@ -17,7 +17,7 @@ your browser.
   Chrome syncs these settings between your own browsers. The developer cannot access them.
 - **Cached review pages**: to avoid loading the same pages repeatedly, the extension keeps copies of the
   public Letterboxd review listing pages it has loaded, using Chrome's `storage.local` API on your device.
-  These copies are deleted automatically after 12 hours, and you can delete them at any time with the
+  These copies are deleted automatically after at most 12 hours, and you can delete them at any time with the
   **Clear** button in the extension's popup.
 
 ## Network requests
