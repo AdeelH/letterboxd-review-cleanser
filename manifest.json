@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "Letterboxd Review Cleanser",
   "version": "1.0.0",
+  "minimum_chrome_version": "111",
   "description": "Filters low-effort reviews out of Letterboxd's popular reviews and digs deeper for substantive ones.",
   "permissions": ["storage"],
   "icons": {
@@ -22,6 +23,11 @@
       "matches": ["https://letterboxd.com/film/*"],
       "js": ["src/settings.js", "src/content.js"],
       "css": ["src/content.css"]
+    },
+    {
+      "matches": ["https://letterboxd.com/film/*"],
+      "js": ["src/mount.js"],
+      "world": "MAIN"
     }
   ]
 }

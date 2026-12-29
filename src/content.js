@@ -87,6 +87,7 @@
     }
     const likes = item.querySelector('.like-link-target[data-count]');
     if (likes && !likes.textContent.trim()) {
+      // Fallback text; src/mount.js replaces it with Letterboxd's own like button.
       likes.textContent = `♥ ${Number(likes.dataset.count).toLocaleString()} likes`;
       likes.classList.add('lrc-likes');
     }
@@ -175,6 +176,7 @@
             found++;
           }
         }
+        document.dispatchEvent(new CustomEvent('lrc:mount'));
         url = page.next;
       }
       status.textContent = `${label()}.`;
