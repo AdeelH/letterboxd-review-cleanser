@@ -7,7 +7,7 @@
 A Chrome extension that filters low-effort jokes and quips out of Letterboxd's popular reviews and digs
 through further review pages in the background to find substantive ones.
 
-![The Matrix's popular reviews before and after, with the minimum review length set to 100 words](screenshots/before_after_the_matrix.png)
+![The Matrix's popular reviews before and after, with the minimum review length set to 100 words](screenshots/before_after_the_odyssey.png)
 
 ## Install (local, unpacked)
 
