@@ -8,7 +8,6 @@ A Chrome extension that filters low-effort jokes and quips out of Letterboxd's p
 through further review pages in the background to find substantive ones.
 
 ![The Matrix's popular reviews before and after, with the minimum review length set to 100 words](screenshots/before_after_the_matrix.png)
-*The Matrix's popular reviews, before and after (minimum review length set to 100 words).*
 
 ## Install (local, unpacked)
 
@@ -38,6 +37,19 @@ language (any by default; uses the `lang` tag Letterboxd puts on each review) an
 the cache. Changes apply on the next page load. Each filtered page also has a "Show all reviews" link
 next to the status line to flip between filtered and original reviews instantly.
 
+## Privacy
+
+The extension collects no data; settings and cached pages stay in your browser. See the
+[privacy policy](PRIVACY.md).
+
+## Publishing
+
+`python scripts/package.py` bundles the extension into `dist/letterboxd-review-cleanser-<version>.zip` for
+upload to the Chrome Web Store (bump `version` in `manifest.json` first). Listing text, permission
+justifications and store images are in [store/](store/listing.md).
+
 ## License
 
 [MIT](LICENSE)
+
+Letterboxd Review Cleanser is not affiliated with or endorsed by Letterboxd Limited.
