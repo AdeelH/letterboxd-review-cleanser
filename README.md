@@ -9,7 +9,7 @@ through further review pages in the background to find substantive ones.
 
 **[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/letterboxd-review-cleanse/flekpeipjfnapeoadajmhfefkhpjnppf)**
 
-![The Matrix's popular reviews before and after, with the minimum review length set to 100 words](screenshots/before_after_the_odyssey.png)
+![The Odyssey's popular reviews before and after, with the minimum review length set to 100 words](screenshots/before_after_the_odyssey.png)
 
 ## Install
 
