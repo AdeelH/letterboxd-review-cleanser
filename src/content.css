@@ -4,7 +4,8 @@
   color: #9ab;
 }
 
-.lrc-likes {
+/* Plain-text like count, used until (or if not) Letterboxd's own like button is mounted in its place. */
+.lrc-likes:not(:has(*)) {
   font-size: 0.85em;
   color: #9ab;
 }
